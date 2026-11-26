@@ -1,0 +1,11 @@
+{
+  "name": "Calisthenics — тренировочный дневник",
+  "short_name": "Calisthenics",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#101216",
+  "theme_color": "#101216",
+  "lang": "ru",
+  "description": "Личный дневник тренировок и прогресса по калистенике",
+  "icons": []
+}
