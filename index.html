@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101216"><link rel="manifest" href="manifest.json">
+<title>Calisthenics</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top"><div><div class="eyebrow">ЛИЧНЫЙ ТРЕНИРОВОЧНЫЙ ДНЕВНИК</div><h1>CALISTHENICS<span>.</span></h1></div><button id="installBtn" class="icon-btn" hidden>Установить</button></header>
+<nav class="tabs">
+<button class="tab active" data-tab="home">Обзор</button><button class="tab" data-tab="log">Тренировка</button><button class="tab" data-tab="progress">Прогресс</button><button class="tab" data-tab="settings">Настройки</button>
+</nav>
+<main>
+<section id="home" class="page active">
+<div class="hero"><div><div class="eyebrow">ТВОЯ СИСТЕМА ПРОГРЕССА</div><h2>Становись<br>сильнее постепенно.</h2><p>Записывай работу. Следи за качеством. Усложняйся вовремя.</p></div><div class="hero-mark">↗</div></div>
+<div class="section-head"><h3>Сводка</h3><span id="weekLabel" class="muted"></span></div>
+<div class="stats"><article class="stat"><b id="workoutsCount">0</b><span>Тренировок</span></article><article class="stat"><b id="setsCount">0</b><span>Подходов</span></article><article class="stat"><b id="bestCount">—</b><span>Лучший подход</span></article></div>
+<div class="section-head"><h3>Последняя тренировка</h3></div><div id="lastWorkout" class="panel muted">Пока тренировок нет. Запиши первую!</div>
+<div class="section-head"><h3>Подсказки</h3></div><div id="homeTips" class="stack"></div>
+</section>
+<section id="log" class="page">
+<div class="section-head"><div><div class="eyebrow">ДНЕВНИК</div><h2>Новая тренировка</h2></div><span class="pill">СЕГОДНЯ</span></div>
+<label>Название тренировки<input id="workoutName" placeholder="Например, Верх тела"></label>
+<div class="panel">
+<div class="panel-title">Добавить упражнение</div>
+<label>Упражнение<select id="exerciseSelect"></select></label>
+<div class="row"><label class="grow">Подходы<input id="setsInput" type="number" min="1" max="20" value="3"></label><label class="grow">Повторения / секунды<input id="valueInput" type="number" min="1" max="999" value="8"></label></div>
+<div class="row"><label class="grow">Тип результата<select id="metricInput"><option value="reps">Повторения</option><option value="seconds">Секунды</option></select></label><label class="grow">Сложность<select id="difficultyInput"><option>Обычная</option><option>Легко</option><option>Тяжело</option></select></label></div>
+<label>Заметка (необязательно)<input id="noteInput" placeholder="Например, техника была чистой"></label>
+<button id="addExercise" class="btn secondary full">＋ Добавить в тренировку</button>
+</div>
+<div class="section-head"><h3>Состав тренировки</h3><span id="draftCount" class="muted">0 упражнений</span></div>
+<div id="draftList" class="stack empty">Добавь первое упражнение выше.</div>
+<button id="saveWorkout" class="btn full">Сохранить тренировку</button>
+</section>
+<section id="progress" class="page">
+<div class="eyebrow">АНАЛИТИКА</div><h2>Твой прогресс</h2>
+<label>Упражнение<select id="progressSelect"></select></label>
+<div id="progressSummary" class="stats"></div>
+<div class="panel"><div class="panel-title">История результатов</div><div id="history" class="history muted">Пока нет данных.</div></div>
+<div class="section-head"><h3>Рекомендации по прогрессии</h3></div><div id="recommendations" class="stack"></div>
+</section>
+<section id="settings" class="page">
+<div class="eyebrow">ПЕРСОНАЛИЗАЦИЯ</div><h2>Настройки</h2>
+<div class="panel">
+<div class="panel-title">Мои упражнения</div><p class="muted small">Добавляй свои варианты и навыки.</p>
+<div class="row"><input id="newExercise" class="grow" placeholder="Название упражнения"><button id="addCustom" class="btn">Добавить</button></div>
+<div id="exerciseList" class="stack compact"></div>
+</div>
+<div class="panel">
+<div class="panel-title">Облачная синхронизация</div><p class="muted small">Первая версия сохраняет данные на этом устройстве. Для синхронизации между устройствами нужно подключить собственный проект Firebase.</p>
+<label>Firebase config (JSON)<textarea id="firebaseConfig" rows="5" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","appId":"..."}'></textarea></label>
+<button id="saveFirebase" class="btn secondary full">Сохранить настройки Firebase</button>
+<p id="firebaseStatus" class="small muted">Firebase пока не подключён.</p>
+</div>
+<div class="panel">
+<div class="panel-title">Данные</div><button id="exportData" class="btn secondary full">Экспортировать резервную копию</button><label class="file-label">Импортировать резервную копию<input id="importData" type="file" accept="application/json"></label><button id="clearData" class="btn danger full">Удалить все данные</button>
+</div>
+</section>
+</main>
+<div id="toast" class="toast" role="status"></div>
+<script src="app.js"></script>
+</body></html>
